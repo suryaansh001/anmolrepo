@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useState } from "react"
+import emailjs from '@emailjs/browser'
 
 const socialLinks = [
   { name: "GitHub", icon: Github, href: "https://github.com/anmolsahu", color: "hover:text-foreground" },
@@ -26,13 +27,17 @@ export function ContactSection() {
     setError("")
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      })
-
-      if (!response.ok) throw new Error("Failed to send message")
+      await emailjs.send(
+        'service_17huid4',
+        'template_u98fsvo',
+        {
+          name: formData.name,
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+        },
+        '2Itbk47jDfqMOnSo8'
+      )
       
       setIsSubmitted(true)
       setFormData({ name: "", email: "", message: "" })
@@ -196,8 +201,8 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">Phone</p>
-                    <a href="tel:+91XXXXXXXXXX" className="text-foreground hover:text-primary transition-colors">
-                      +91 XXX XXX XXXX
+                    <a href="tel:+917877030141" className="text-foreground hover:text-primary transition-colors">
+                      +91 78770 30141
                     </a>
                   </div>
                 </div>

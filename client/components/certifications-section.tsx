@@ -5,32 +5,25 @@ import { Award, ExternalLink, Trophy, Medal } from "lucide-react"
 
 const certifications = [
   {
-    title: "Meta Front-End Developer Professional Certificate",
-    issuer: "Coursera / Meta",
-    date: "2024",
-    credential: "https://coursera.org/verify/professional-cert/xxxxx",
-    skills: ["React", "JavaScript", "HTML/CSS", "Version Control"],
+    title: "Programming using Python",
+    issuer: "University of Michigan",
+    date: "2023",
+    credential: "#",
+    skills: ["Python", "Programming"],
   },
   {
-    title: "Full Stack Web Development",
-    issuer: "Udemy",
+    title: "Neural Networks and Deep Learning",
+    issuer: "Coursera",
     date: "2023",
-    credential: "https://udemy.com/certificate/xxxxx",
-    skills: ["Node.js", "Express", "MongoDB", "React"],
+    credential: "#",
+    skills: ["Neural Networks", "Deep Learning", "AI"],
   },
   {
-    title: "Programming in Python",
-    issuer: "NPTEL",
+    title: "Programming in C",
+    issuer: "Infosys",
     date: "2023",
-    credential: "https://nptel.ac.in/noc/Ecertificate/xxxxx",
-    skills: ["Python", "OOP", "Data Structures"],
-  },
-  {
-    title: "JavaScript Algorithms and Data Structures",
-    issuer: "freeCodeCamp",
-    date: "2023",
-    credential: "https://freecodecamp.org/certification/xxxxx",
-    skills: ["JavaScript", "Algorithms", "Problem Solving"],
+    credential: "#",
+    skills: ["C", "Programming"],
   },
 ]
 

@@ -36,7 +36,8 @@ export default function AdminPage() {
 
   const fetchProjects = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/projects')
+      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000'
+      const response = await fetch(`${backendUrl}/api/projects`)
       const data = await response.json()
       setProjects(data)
     } catch (error) {
@@ -50,9 +51,10 @@ export default function AdminPage() {
     const projectData = { ...formData, technologies: techArray }
 
     try {
+      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000'
       const url = editingProject
-        ? `http://localhost:5000/api/projects/${editingProject._id}`
-        : 'http://localhost:5000/api/projects'
+        ? `${backendUrl}/api/projects/${editingProject._id}`
+        : `${backendUrl}/api/projects`
       const method = editingProject ? 'PUT' : 'POST'
 
       const response = await fetch(url, {
@@ -74,7 +76,8 @@ export default function AdminPage() {
   const handleDelete = async (id: string) => {
     if (confirm('Are you sure you want to delete this project?')) {
       try {
-        await fetch(`http://localhost:5000/api/projects/${id}`, { method: 'DELETE' })
+        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000'
+        await fetch(`${backendUrl}/api/projects/${id}`, { method: 'DELETE' })
         fetchProjects()
       } catch (error) {
         console.error('Error deleting project:', error)
